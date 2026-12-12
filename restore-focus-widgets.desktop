@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Restore Focus Widgets
+Comment=Restore the Omarchy desktop cards and Pomodoro timer
+Exec=install.sh --restore
+Icon=preferences-desktop
+Terminal=true
+Categories=Utility;

@@ -47,6 +47,10 @@ Focus Widgets adds a timer to the top of your screen and puts a few helpful card
 
 Use a running Omarchy desktop with Quickshell plugins. The bundle was prepared for Omarchy 4.5.0-3. You can use it without an administrator password. Rain playback uses `mpv`. The chime uses `paplay`.
 
+## Restore the widgets from the app launcher
+
+After installation, press **Super + Space** and open **Restore Focus Widgets**. It enables the desktop cards and Pomodoro timer and reinstalls missing widget files from a local copy. It preserves installed widget versions, timer history, slideshow photos, and your existing bar layout. It works offline.
+
 ## Show your own pictures
 
 1. Open **Downloads**, then open the **Slideshow** folder.

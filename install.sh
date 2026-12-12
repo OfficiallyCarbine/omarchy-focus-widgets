@@ -3,21 +3,27 @@ set -euo pipefail
 
 source_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy"
+data_dir="${XDG_DATA_HOME:-$HOME/.local/share}"
+restore_dir="$data_dir/omarchy-focus-widgets"
 
 usage() {
-  echo "Usage: ./install.sh [--bar-layout] [--no-audio-download]"
+  echo "Usage: ./install.sh [--bar-layout] [--no-audio-download] [--restore]"
 }
 
 apply_layout=false
 download_audio=true
+restore=false
 for option in "$@"; do
   case "$option" in
     --bar-layout) apply_layout=true ;;
+    --restore) restore=true ;;
     --no-audio-download) download_audio=false ;;
     --help|-h) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
   esac
 done
+
+if $restore; then download_audio=false; fi
 
 for tool in omarchy omarchy-shell jq; do
   command -v "$tool" >/dev/null || { echo "Missing required command $tool" >&2; exit 1; }
@@ -29,8 +35,12 @@ omarchy-shell shell ping >/dev/null || {
 
 plugins=(local.desktop-widgets local.pomodoro)
 for id in "${plugins[@]}"; do
-  omarchy plugin validate "$source_dir/plugins/$id"
   target="$config_dir/plugins/$id"
+  if $restore && [[ -d $target ]]; then
+    omarchy plugin validate "$target"
+    continue
+  fi
+  omarchy plugin validate "$source_dir/plugins/$id"
   if [[ -e $target || -L $target ]] && ! diff -qr "$source_dir/plugins/$id" "$target" >/dev/null; then
     echo "A different version of $id is already installed. Back it up and move it out of the plugins folder before continuing." >&2
     exit 1
@@ -137,6 +147,24 @@ install_rain_audio() (
   fi
 )
 
+install_launcher() {
+  mkdir -p -- "$restore_dir" "$data_dir/applications"
+  cp -a -- "$source_dir/plugins" "$restore_dir/"
+  install -m 755 -- "$source_dir/install.sh" "$restore_dir/install.sh"
+  install -m 644 -- "$source_dir/bar-layout.json" "$restore_dir/bar-layout.json"
+  local exec_path
+  # Desktop entry Exec quoting also passes through the desktop file's string escapes.
+  exec_path=$(printf '%s' "$restore_dir/install.sh" | sed 's/[%]/%%/g; s/[\`"$]/\\\\&/g')
+  while IFS= read -r line; do
+    if [[ $line == Exec=* ]]; then
+      printf 'Exec="%s" --restore\n' "$exec_path"
+    else
+      printf '%s\n' "$line"
+    fi
+  done < "$source_dir/restore-focus-widgets.desktop" > "$data_dir/applications/restore-focus-widgets.desktop"
+}
+
+if [[ $source_dir != "$restore_dir" ]]; then install_launcher; fi
 if $download_audio; then install_rain_audio; fi
 
 for tool in mpv paplay; do
