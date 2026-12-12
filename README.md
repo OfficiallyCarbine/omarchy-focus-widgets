@@ -1,37 +1,20 @@
 # Focus Widgets for Omarchy
 
-Focus Widgets adds a timer to the top of your screen and puts a few helpful cards on your desktop. It works with Omarchy Linux.
+A Pomodoro timer for the Omarchy top bar, with a desktop clock, calendar, focus totals, daily quote, and photo slideshow.
 
-## What you get
+[Omarchy Marketplace](https://plugins.omarchy.org/plugin.html?id=io.github.officiallycarbine.focus-widgets) · [Installation](#1-install-focus-widgets) · [First focus session](#2-run-a-focus-session)
 
-- **Focus timer.** Pick how long you want to work and how long you want to rest. One work timer is called a Pomodoro.
-- **Timer buttons.** Hover over the timer to find **Start**, **Pause**, **Stop**, **Reset**, and **Skip**. If you're on a break and ready to work again, click **Skip**.
-- **Rain sound and a chime.** Play gentle rain while you work, adjust its volume, or turn it off. An optional chime tells you when time is up.
-- **Desktop cards.** See the time, calendar, quote of the day, how long you’ve focused today and this month, and a slideshow for your own pictures.
+![Omarchy desktop with the Pomodoro settings panel open beside the desktop clock, calendar, focus totals, and daily quote](preview.webp)
 
-## What it looks like
+## Screenshot gallery
 
-**The whole desktop** · The timer sits beside the clock in the top bar. The desktop cards sit along the right edge.
+| Pomodoro settings | Clock and calendar | Focus totals |
+| --- | --- | --- |
+| [![Pomodoro panel with timer controls, durations, rain volume, and alarm settings](screenshots/panel.png)](screenshots/panel.png) | [![Desktop clock above a monthly calendar with today highlighted](screenshots/desktop.png)](screenshots/desktop.png) | [![Desktop cards showing focus time today and this month](screenshots/focus-totals.png)](screenshots/focus-totals.png) |
 
-![Full Omarchy desktop showing the top bar, clock, calendar, two focus totals, and daily quote](screenshots/overview.webp)
+[![Two views of the desktop photo frame showing different sample pictures](screenshots/photo-slideshow.webp)](screenshots/photo-slideshow.webp)
 
-[See the whole desktop with the timer panel open](screenshots/overview-panel.webp).
-
-**Focus totals** · See how much time you've focused today and this month. These pictures use example totals.
-
-![Focus time today and focus time this month shown on two desktop cards](screenshots/focus-totals.png)
-
-**Pomodoro timer** · Hover over the timer beside the clock to open these controls.
-
-![The Pomodoro panel with timer buttons, duration settings, and rain volume](screenshots/panel.png)
-
-**Desktop widgets** · The clock and calendar sit on the desktop, above the focus totals and daily quote.
-
-![The desktop clock and monthly calendar with today's date highlighted](screenshots/desktop.png)
-
-**Photo slideshow** · Two frames from the same slideshow. The screenshot uses sample pictures.
-
-![Rounded photo frame below Quote of the Day, shown with a different sample picture in each view](screenshots/photo-slideshow.webp)
+[View the full desktop with the timer panel closed](screenshots/overview.webp).
 
 ## 1. Install Focus Widgets
 
