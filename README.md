@@ -35,6 +35,19 @@ Focus Widgets adds a timer to the top of your screen and puts a few helpful card
 
 ## 1. Install Focus Widgets
 
+### Install with Omarchy
+
+If you installed an earlier version with the ZIP installer, disable its two plugins first using the commands in [step 6](#6-turn-the-widgets-off). The combined plugin uses your existing settings and focus totals.
+
+```bash
+omarchy plugin add https://github.com/OfficiallyCarbine/omarchy-focus-widgets.git --enable
+```
+
+If the desktop cards are missing after installation, enable the plugin from Omarchy's plugin settings. Create a `Slideshow` folder inside Downloads if you want to use the photo card.
+
+### Install from a ZIP for the restore launcher
+
+
 Use a running Omarchy desktop with Quickshell plugin support. The bundle was prepared for Omarchy 4.5.0-3. Installation runs as your regular user.
 
 1. On the GitHub repository page, choose **Code → Download ZIP**.
@@ -42,7 +55,7 @@ Use a running Omarchy desktop with Quickshell plugin support. The bundle was pre
 3. Run the installer. This installs the widgets and adds **Restore Focus Widgets** to your app launcher.
 
    ```bash
-   bash install.sh --no-audio-download
+   bash install.sh
    ```
 
 4. Look for the timer near the clock in the top bar. Switch to an empty workspace to see the desktop clock, calendar, focus totals, and quote of the day.
@@ -52,7 +65,7 @@ Use a running Omarchy desktop with Quickshell plugin support. The bundle was pre
 Run the installer with the shared layout option if you want the glassy top bar shown in the screenshots.
 
 ```bash
-bash install.sh --bar-layout --no-audio-download
+bash install.sh --bar-layout
 ```
 
 This arranges the clock, timer, and other widgets and can enable Omarchy's weather widget, which fetches forecasts online. The installer backs up your shell settings as `shell.json.focus-widgets.*` in the Omarchy config folder. Keep the backup path printed during this step if you want to restore your previous layout.
@@ -72,11 +85,11 @@ This arranges the clock, timer, and other widgets and can enable Omarchy's weath
 2. Adjust **Rain volume** and start a focus session to hear it. Rain playback uses `mpv`.
 3. Turn on **End alarm** if you want a chime when the timer finishes. The chime uses `paplay`.
 
-The installer includes a small rain sound. To download the full 223 MiB track for offline use, rerun `bash install.sh` from the extracted folder. You can also place your own audio at `~/.config/omarchy/pomodoro-rain.m4a`. If you set `XDG_CONFIG_HOME`, use its `omarchy` folder. The timer falls back to the included sound if the custom file is missing or can't play. [Download the full rain track](https://github.com/OfficiallyCarbine/omarchy-focus-widgets/releases/download/v1.0.0/pomodoro-rain.m4a).
+To use rain playback, save your own audio file as `~/.config/omarchy/pomodoro-rain.m4a` before turning it on. If you set `XDG_CONFIG_HOME`, use its `omarchy` folder. The plugin reads the local file during focus sessions.
 
 ## 4. Add photos to your desktop
 
-1. In your file manager, open **Downloads → Slideshow**. The installer creates this folder in your configured Downloads location.
+1. In your file manager, open **Downloads → Slideshow**. Create this folder if it does not exist.
 2. Copy a few JPG, PNG, or WebP images into it.
 3. Go to an empty workspace and look below **Quote of the day**. With multiple pictures, the frame changes every eight seconds. Rotation pauses while an app window is open on that workspace.
 
@@ -92,7 +105,14 @@ If the whole Omarchy bar is hidden, run `omarchy toggle bar off` to show it. The
 
 ## 6. Turn the widgets off
 
-Run these commands in your Omarchy session. You can disable either widget on its own.
+If you installed with `omarchy plugin add`, disable or remove the combined plugin:
+
+```bash
+omarchy plugin disable io.github.officiallycarbine.focus-widgets
+omarchy plugin remove io.github.officiallycarbine.focus-widgets
+```
+
+If you installed from a ZIP, run these commands in your Omarchy session. You can disable either widget on its own.
 
 ```bash
 omarchy plugin disable local.pomodoro
@@ -100,3 +120,5 @@ omarchy plugin disable local.desktop-widgets
 ```
 
 You can turn them back on with **Restore Focus Widgets**. If you applied the shared bar layout and want to revert it, use the `shell.json.focus-widgets.*` backup printed when you applied that layout. Save your current `shell.json` before replacing it with the backup, since it may contain settings you've changed since then.
+
+The original plugin code is available under the [MIT License](LICENSE).

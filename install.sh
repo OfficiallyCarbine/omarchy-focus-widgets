@@ -7,23 +7,20 @@ data_dir="${XDG_DATA_HOME:-$HOME/.local/share}"
 restore_dir="$data_dir/omarchy-focus-widgets"
 
 usage() {
-  echo "Usage: ./install.sh [--bar-layout] [--no-audio-download] [--restore]"
+  echo "Usage: ./install.sh [--bar-layout] [--restore]"
 }
 
 apply_layout=false
-download_audio=true
 restore=false
 for option in "$@"; do
   case "$option" in
     --bar-layout) apply_layout=true ;;
     --restore) restore=true ;;
-    --no-audio-download) download_audio=false ;;
+    --no-audio-download) ;; # Accepted for older installation instructions.
     --help|-h) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
   esac
 done
-
-if $restore; then download_audio=false; fi
 
 for tool in omarchy omarchy-shell jq; do
   command -v "$tool" >/dev/null || { echo "Missing required command $tool" >&2; exit 1; }
@@ -118,35 +115,6 @@ if $apply_layout; then
     .value | to_entries[] | [$section, .key, .value] | @tsv' "$layout")
 fi
 
-install_rain_audio() (
-  track="$config_dir/pomodoro-rain.m4a"
-  if [[ -e $track || -L $track ]]; then return 0; fi
-
-  for tool in curl sha256sum; do
-    if ! command -v "$tool" >/dev/null; then
-      echo "Missing $tool. The timer will use the included rain sound." >&2
-      return 0
-    fi
-  done
-
-  url="https://github.com/OfficiallyCarbine/omarchy-focus-widgets/releases/download/v1.0.0/pomodoro-rain.m4a"
-  checksum="7dd37cc5475cd5953503fb17b0f1cabac60d2f13d1156f5481fc68d1c47c7d12"
-  temp=$(mktemp "$config_dir/.pomodoro-rain.XXXXXX")
-  trap 'rm -f -- "$temp"' EXIT
-
-  echo "Downloading the original rain track (223 MiB)..."
-  if curl --fail --location --retry 2 --connect-timeout 10 --output "$temp" "$url" &&
-    printf '%s  %s\n' "$checksum" "$temp" | sha256sum --check --status; then
-    if ln -- "$temp" "$track"; then
-      echo "Installed the original rain track."
-    elif [[ ! -e $track && ! -L $track ]]; then
-      echo "Could not save the rain track. The timer will use the included rain sound." >&2
-    fi
-  else
-    echo "Could not download or verify the rain track. The timer will use the included rain sound." >&2
-  fi
-)
-
 install_launcher() {
   mkdir -p -- "$restore_dir" "$data_dir/applications"
   cp -a -- "$source_dir/plugins" "$restore_dir/"
@@ -165,7 +133,6 @@ install_launcher() {
 }
 
 if [[ $source_dir != "$restore_dir" ]]; then install_launcher; fi
-if $download_audio; then install_rain_audio; fi
 
 for tool in mpv paplay; do
   if ! command -v "$tool" >/dev/null; then

@@ -5,10 +5,12 @@ import Quickshell.Io
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import "Quotes.js" as Quotes
 
 Item {
   id: root
+  readonly property string configHome: Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config"
   property date now: new Date()
 
   readonly property bool desktopVisible: {
@@ -72,7 +74,7 @@ Item {
 
   FileView {
     id: totalsFile
-    path: Qt.resolvedUrl("../../pomodoro-totals.json")
+    path: root.configHome + "/omarchy/pomodoro-totals.json"
     watchChanges: true
     onFileChanged: reload()
   }
@@ -91,13 +93,13 @@ Item {
   component Card: Rectangle {
     width: 278
     radius: 18
-    color: Qt.alpha(Color.background, 0.93)
+    color: Qt.alpha(Commons.Color.background, 0.93)
     border.width: 1
-    border.color: Qt.alpha(Color.foreground, 0.23)
+    border.color: Qt.alpha(Commons.Color.foreground, 0.23)
   }
 
   component Label: Text {
-    color: Color.foreground
+    color: Commons.Color.foreground
     font.family: Style.font.family
     textFormat: Text.PlainText
   }
@@ -223,11 +225,11 @@ Item {
                   width: 32
                   height: 27
                   radius: 7
-                  color: isToday ? Color.accent : "transparent"
+                  color: isToday ? Commons.Color.accent : "transparent"
 
                   Label {
                     anchors.centerIn: parent
-                    color: parent.isToday ? Color.background : Color.foreground
+                    color: parent.isToday ? Commons.Color.background : Commons.Color.foreground
                     font.pixelSize: 13
                     font.weight: parent.isToday ? Font.Bold : Font.Normal
                     text: parent.day >= 1 && parent.day <= root.monthLength

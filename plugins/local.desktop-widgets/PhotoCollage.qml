@@ -1,14 +1,15 @@
 import QtQuick
 import QtQuick.Effects
 import qs.Commons
+import qs.Commons as Commons
 
 Rectangle {
   id: root
   required property var slideshow
   readonly property bool hasPhoto: String(slideshow.current) !== ""
   radius: 23
-  color: Qt.alpha(Color.background, 0.94)
-  border.color: Qt.alpha(Color.foreground, 0.23)
+  color: Qt.alpha(Commons.Color.background, 0.94)
+  border.color: Qt.alpha(Commons.Color.foreground, 0.23)
 
   Rectangle {
     id: roundedMask
@@ -59,7 +60,7 @@ Rectangle {
       text: qsTr("Photo slideshow")
       textFormat: Text.PlainText
       horizontalAlignment: Text.AlignHCenter
-      color: Color.foreground
+      color: Commons.Color.foreground
       font.family: Style.font.family
       font.pixelSize: 17
       font.bold: true
@@ -71,7 +72,7 @@ Rectangle {
       textFormat: Text.PlainText
       horizontalAlignment: Text.AlignHCenter
       wrapMode: Text.WordWrap
-      color: Color.foreground
+      color: Commons.Color.foreground
       opacity: 0.75
       font.family: Style.font.family
       font.pixelSize: 13

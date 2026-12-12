@@ -4,6 +4,7 @@ import Quickshell.Io
 
 Item {
   id: root
+  readonly property string configHome: Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config"
 
   required property bool play
   required property int volume
@@ -31,8 +32,7 @@ Item {
       "mpv", "--no-config", "--no-video", "--no-terminal",
       "--audio-client-name=Pomodoro rain", "--loop-file=inf", "--ytdl=no",
       "--input-ipc-server=" + root.socketPath, "--volume=" + root.volume,
-      "--", Qt.resolvedUrl("../../pomodoro-rain.m4a").toString(),
-      Qt.resolvedUrl("rain.ogg").toString()
+      "--", root.configHome + "/omarchy/pomodoro-rain.m4a"
     ]
     onExited: exitCode => {
       if (root.play && exitCode !== 0)

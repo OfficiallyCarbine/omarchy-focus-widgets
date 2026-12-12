@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.officiallycarbine.focus-widgets",
+  "name": "Focus Widgets",
+  "version": "1.1.0",
+  "author": "OfficiallyCarbine",
+  "description": "Pomodoro timer, focus totals, calendar, daily quote, and photo slideshow for Omarchy.",
+  "kinds": [
+    "bar-widget",
+    "service"
+  ],
+  "entryPoints": {
+    "barWidget": "plugins/local.pomodoro/Pomodoro.qml",
+    "service": "plugins/local.desktop-widgets/Desktop.qml"
+  },
+  "barWidget": {
+    "displayName": "Pomodoro",
+    "category": "Productivity",
+    "allowMultiple": false,
+    "defaultSection": "centerEnd"
+  },
+  "license": "MIT"
+}

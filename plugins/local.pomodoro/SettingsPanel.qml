@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 PopupCard {
@@ -20,7 +21,7 @@ PopupCard {
 
   component Label: Text {
     textFormat: Text.PlainText
-    color: Color.popups.text
+    color: Commons.Color.popups.text
     font.family: Style.font.family
     font.pixelSize: Style.font.body
   }
@@ -208,7 +209,7 @@ PopupCard {
       Layout.fillWidth: true
       Layout.topMargin: Style.space(3)
       implicitHeight: 1
-      color: Qt.alpha(Color.popups.text, 0.2)
+      color: Qt.alpha(Commons.Color.popups.text, 0.2)
     }
 
     SoundRow {
@@ -228,9 +229,9 @@ PopupCard {
         id: volumeSlider
         Layout.fillWidth: true
         Layout.minimumWidth: Style.space(64)
-        trackColor: Qt.alpha(Color.popups.text, 0.2)
-        fillColor: Color.accent
-        knobColor: Color.accent
+        trackColor: Qt.alpha(Commons.Color.popups.text, 0.2)
+        fillColor: Commons.Color.accent
+        knobColor: Commons.Color.accent
         minimum: 0
         maximum: 100
         integer: true

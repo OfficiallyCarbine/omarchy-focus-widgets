@@ -6,6 +6,7 @@ import qs.Commons as Commons
 
 Item {
   id: session
+  readonly property string configHome: Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config"
 
   property bool onBreak: false
   readonly property int minutesLimit: 120
@@ -33,7 +34,7 @@ Item {
     id: settingsFile
     blockLoading: true
     Component.onCompleted: settingsFile.text()
-    path: Qt.resolvedUrl("../../pomodoro.json")
+    path: session.configHome + "/omarchy/pomodoro.json"
     onAdapterUpdated: savePreferences.restart()
 
     JsonAdapter {
@@ -58,7 +59,7 @@ Item {
 
   FileView {
     id: totalsFile
-    path: Qt.resolvedUrl("../../pomodoro-totals.json")
+    path: session.configHome + "/omarchy/pomodoro-totals.json"
     blockLoading: true
     blockWrites: true
     Component.onCompleted: {
